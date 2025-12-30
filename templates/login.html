@@ -1,0 +1,138 @@
+{% comment %} {% extends "home.html" %}
+
+{% block content %}
+
+{% load crispy_forms_tags %}
+<h1 style='text-align:center;'>Login Page</h1>
+<form action="{% url "login page" %}" method='POST' style='width:500px; margin:auto;'>
+    {% csrf_token %}
+    {{form | crispy}}
+    <button class='btn btn-primary'  type='submit'>Submit</button>
+</form>
+
+{% endblock content %} {% endcomment %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #fff;
+            width: 320px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .card input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .card input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .card button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background: #5563d6;
+        }
+
+        .link {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+ 
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            {% block content %}
+            {% load crispy_forms_tags %}
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Login to your account</p>
+            <form action="{% url "login page" %} " method='POST'>
+            {% csrf_token %}
+            {{form | crispy}}
+            
+
+           
+            <button class='btn btn-primary'  type="submit"> Submit </button>
+
+            <p class="link">
+                Don't have an account?
+                <a href="{% url "register page" %}">Register</a>
+          
+            </p>
+        </div>
+    </div>
+    </div>
+   </form>
+    
+    {% endblock content %}
+</body>
+</html>
